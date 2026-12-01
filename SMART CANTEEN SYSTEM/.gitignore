@@ -1,0 +1,7 @@
+JAVA/out/
+JAVA/sources.txt
+*.class
+*.log
+.env
+local-config.properties
+JAVA/lib/*.jar

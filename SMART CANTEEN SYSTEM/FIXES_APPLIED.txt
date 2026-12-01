@@ -1,0 +1,22 @@
+SMART CANTEEN MANAGEMENT SYSTEM - FIXES IN THIS PACKAGE
+======================================================
+
+- Fixed compile.bat to use javac -sourcepath and a relative main source path. It works in folder paths containing spaces and no longer uses stale sources.txt.
+- Added a guided PowerShell launcher. It rebuilds the Java classes, chooses a driver JAR, asks for a MySQL database username (default canteen_app), prompts for the password with hidden input, sets the local JDBC URL, starts the app, and clears environment variables from the launcher process afterward.
+- run.bat now launches the guided run.ps1 workflow.
+- Added a JDBC download script for Connector/J 26.10.0 and driver-version guidance for MySQL Server 8.0.
+- Updated DBConnection.java for modern com.mysql.cj.jdbc.Driver and legacy com.mysql.jdbc.Driver class names, and added allowPublicKeyRetrieval=true to the local default URL.
+- Improved database error messages for Access denied, Public Key Retrieval, missing schema and missing driver problems.
+- Added SQL/setup_app_user.sql to create/reset the dedicated canteen_app DB account and grant only SELECT/INSERT/UPDATE/DELETE on smart_canteen.*.
+- Added START_HERE.txt for the exact beginner steps.
+
+VALIDATION
+----------
+- Compiled all Java sources by invoking javac with -sourcepath src from a project path containing spaces: PASS (25 .class files produced).
+- Tested the no-driver diagnostic path: it reports how to install Connector/J.
+- A live MySQL connection and Windows PowerShell execution could not be tested in this container. The user must use their local MySQL Server and enter the matching database credentials.
+
+CREDENTIALS
+-----------
+- MySQL database username (default canteen_app) is not the same as the Smart Canteen console admin username.
+- Never store actual passwords in the project. The SQL setup file contains placeholders only; close Workbench without saving any replacement password.

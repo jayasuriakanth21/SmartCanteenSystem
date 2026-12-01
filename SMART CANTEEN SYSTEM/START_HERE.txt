@@ -1,0 +1,26 @@
+SMART CANTEEN MANAGEMENT SYSTEM - START HERE
+============================================
+
+1. MySQL80 must be Running. In MySQL Workbench, execute SQL/smart_canteen.sql if the smart_canteen database has not already been created.
+
+2. In MySQL Workbench, open SQL/setup_app_user.sql. Replace CHANGE_THIS_TO_A_UNIQUE_PASSWORD in BOTH statements with the same new password, then execute it. This creates/resets the JDBC account canteen_app. Close the SQL editor without saving after execution so the real password is not stored in the project.
+
+3. Open PowerShell in this extracted folder's JAVA directory.
+
+4. Run:
+     .\scripts
+un.bat
+
+5. If no JDBC driver is found, the launcher offers to download Connector/J 26.10.0. Accept the download and keep the computer online. If the download fails, run .\scripts\download-driver.ps1 or use the official download page https://dev.mysql.com/downloads/connector/j/ and put the extracted JAR directly in JAVA/lib.
+
+6. When prompted for the MySQL database username, press Enter to use canteen_app. When prompted for its password, enter the password you chose in SQL/setup_app_user.sql. Password typing is hidden. Do NOT enter the Smart Canteen console administrator username here.
+
+7. The launcher compiles the Java source and starts the app. If this is the first launch against a database without an admin record, it asks you to create the Smart Canteen administrator. This is a separate account stored in the database.
+
+TROUBLESHOOTING
+- Access denied: open SQL/setup_app_user.sql in Workbench, set the same new password in both statements, execute it, then launch again and enter that exact password.
+- Public Key Retrieval: launch using scripts/run.bat; it supplies the local development URL with allowPublicKeyRetrieval=true.
+- javac not found: install a JDK 8+ and add its bin folder to PATH.
+- Driver incompatibility: Connector/J 26.7.0 is documented for MySQL Server 8.4+. For MySQL Server 8.0, this project recommends Connector/J 26.10.0 or 9.7.0.
+
+Never share your database password in chat or keep it in this project folder.
